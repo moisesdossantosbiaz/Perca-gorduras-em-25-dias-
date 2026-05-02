@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Abs 25 - App Oficial</title>
+    <style>
+        :root {
+            --n-red: #E50914;
+            --n-black: #000000;
+            --n-dark-gray: #181818;
+            --gold: #D4AF37; /* Referência ao seu estilo de branding */
+        }
+
+        body {
+            background-color: var(--n-black);
+            color: white;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding-bottom: 70px;
+        }
+
+        /* Sistema de Login/Saída */
+        #login-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--n-black);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: var(--n-dark-gray);
+            padding: 40px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #333;
+            border: none;
+            color: white;
+            border-radius: 4px;
+        }
+
+        .btn-main {
+            background: var(--n-red);
+            color: white;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Páginas */
+        .page { display: none; padding: 20px; animation: fadeIn 0.3s; }
+        .page.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Categorias Funcionais */
+        .category-scroller {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding-bottom: 20px;
+        }
+
+        .cat-card {
+            min-width: 140px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .cat-card img {
+            width: 100%;
+            border-radius: 4px;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .cat-card:hover img { border-color: var(--n-red); transform: scale(1.05); }
+
+        /* Perfil Funcional */
+        .profile-header {
+            text-align: center;
+            padding: 20px;
+            border-bottom: 1px solid #333;
+        }
+
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--gold);
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: #000;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 1px solid #333;
+        }
+
+        .nav-item { cursor: pointer; opacity: 0.6; }
+        .nav-item.active { opacity: 1; color: var(--n-red); }
+    </style>
+</head>
+<body>
+
+    <!-- TELA DE ENTRADA (LOGIN) -->
+    <div id="login-screen">
+        <div class="login-box">
+            <h1 style="color: var(--n-red)">FOCUS ABS</h1>
+            <p>Seu corpo em 25 dias</p>
+            <input type="text" id="user-input" placeholder="E-mail ou Usuário">
+            <input type="password" placeholder="Senha">
+            <button class="btn-main" onclick="entrarApp()">ENTRAR</button>
+        </div>
+    </div>
+
+    <!-- HOME / CATEGORIAS -->
+    <div id="home" class="page">
+        <h2>Modalidades</h2>
+        <div class="category-scroller">
+            <div class="cat-card" onclick="alert('Iniciando: Perda de Gordura')">
+                <img src="https://images.pexels.com/photos/4047145/pexels-photo-4047145.jpeg?auto=compress&cs=tinysrgb&w=150" alt="Mulher">
+                <p>Secar Pochete</p>
+            </div>
+            <div class="cat-card" onclick="alert('Iniciando: Esculpir Abdômen')">
+                <img src="https://images.pexels.com/photos/2294361/pexels-photo-2294361.jpeg?auto=compress&cs=tinysrgb&w=150" alt="Definido">
+                <p>Esculpir</p>
+            </div>
+            <div class="cat-card" onclick="alert('Iniciando: Barriga Tanquinho')">
+                <img src="https://images.pexels.com/photos/1229356/pexels-photo-1229356.jpeg?auto=compress&cs=tinysrgb&w=150" alt="Tanquinho">
+                <p>Tanquinho</p>
+            </div>
+        </div>
+        <hr style="border: 0.5px solid #333">
+        <h3>Treino do Dia</h3>
+        <p>Dia 8: Foco no Transverso - 15 min</p>
+    </div>
+
+    <!-- PERFIL FUNCIONAL -->
+    <div id="profile" class="page">
+        <div class="profile-header">
+            <div class="profile-pic" id="profile-initial">U</div>
+            <h2 id="display-name">Usuário</h2>
+            <p>Meta: Barriga Lisa em 25 dias</p>
+        </div>
+        <div style="padding: 20px;">
+            <p>🔥 Streak: 8 Dias</p>
+            <p>⚖️ Peso Inicial: 70kg</p>
+            <p>📊 BMI: 22.5 (Normal)</p>
+            <button class="btn-main" style="background: #333; margin-bottom: 10px;">Editar Perfil</button>
+            <button class="btn-main" onclick="sairApp()">SAIR DO APLICATIVO</button>
+        </div>
+    </div>
+
+    <!-- NAVEGAÇÃO -->
+    <nav class="nav-bar" id="app-nav" style="display: none;">
+        <div class="nav-item active" onclick="showPage('home', this)">🏠<br>Início</div>
+        <div class="nav-item" onclick="showPage('profile', this)">👤<br>Perfil</div>
+    </nav>
+
+    <script>
+        // Função de Entrada
+        function entrarApp() {
+            const user = document.getElementById('user-input').value;
+            if(user) {
+                document.getElementById('display-name').innerText = user;
+                document.getElementById('profile-initial').innerText = user[0].toUpperCase();
+            }
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('app-nav').style.display = 'flex';
+            showPage('home');
+        }
+
+        // Função de Saída
+        function sairApp() {
+            if(confirm("Deseja realmente sair?")) {
+                document.getElementById('login-screen').style.display = 'flex';
+                document.getElementById('app-nav').style.display = 'none';
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            }
+        }
+
+        // Navegação entre páginas
+        function showPage(pageId, element) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            if(element) {
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                element.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
